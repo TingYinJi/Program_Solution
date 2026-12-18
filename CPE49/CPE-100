@@ -1,32 +1,31 @@
-// The 3n + 1 problem (UVA 100)
-
 #include <iostream>
 
 using namespace std;
 
-int cycleLength(int n)
-{
-    int count = 1;
-    while(n != 1)
-    {
+// 定義計算循環長度的函式
+int cyclelength(int n){
+    int count = 1; // 初始化（包含初始數字ｎ）
+
+    while(n != 1){
         if(n%2 != 0) n = 3*n+1;
-        else n = n/2;
+        else n /= 2;
+
         count++;
     }
     return count;
 }
 
-int main()
-{
-    int i, j;
-    while(cin >> i >> j)
-    {
-        int Max = 0;
+int main(){
 
-        for(int x = min(i, j); x <= max(i, j); x++)
-        {
-            Max = max(Max, cycleLength(x));
+    int i, j;
+
+    while(cin >> i >> j){
+        int MAX = 0; //每組新測資開始前，將最大循環長度歸零
+
+        // 從較小的數跑到較大的數(包含兩端點)
+        for(int x = min(i, j); x <= max(i, j); x++){
+            MAX = max(MAX, cyclelength(x));
         }
-        cout << i << " " << j << " " << Max << endl; 
+        cout << i << " " << j << " " << MAX << "\n" ;
     }
 }
